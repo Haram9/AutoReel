@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoReel AI | Mission Control</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="glowing-orb orb1"></div>
+        <div class="glowing-orb orb2"></div>
+        <div class="glowing-orb orb3"></div>
+    </div>
+
+    <div class="container">
+        
+        <header>
+            <div class="logo">
+                <i class="fas fa-film"></i> AutoReel <span class="badge">AI PRO</span>
+            </div>
+            <div class="status-indicator">
+                <span class="dot"></span> System Online
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <section class="card control-panel">
+                <h2><i class="fas fa-sliders-h"></i> Configuration</h2>
+                
+                <div class="input-group">
+                    <label for="niche"><i class="fas fa-tag"></i> Target Niche</label>
+                    <select id="niche">
+                        <option value="cats">🐱 Funny Animals</option>
+                        <option value="tech">💻 Tech News</option>
+                        <option value="motivation">💪 Motivation</option>
+                        <option value="history">📜 History Facts</option>
+                        <option value="cooking">👨‍🍳 Cooking Tips</option>
+                        <option value="fitness">🏋️ Fitness & Health</option>
+                    </select>
+                </div>
+
+                <!-- Trending Topics will be inserted here by JavaScript -->
+
+                <div class="input-group">
+                    <label><i class="fas fa-share-alt"></i> Target Platform</label>
+                    <div class="platform-toggles">
+                        <button class="toggle-btn active" onclick="togglePlatform(this, 'tiktok')">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </button>
+                        <button class="toggle-btn" onclick="togglePlatform(this, 'instagram')">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-clock"></i> Duration: <span id="duration-val">30s</span></label>
+                    <div class="slider-container">
+                        <input type="range" min="10" max="60" value="30" class="slider" id="duration-slider">
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn" onclick="startBot()">
+                    <i class="fas fa-rocket"></i> Launch Automation
+                </button>
+            </section>
+
+            <section class="card output-panel">
+                <h2><i class="fas fa-satellite-dish"></i> Live Status</h2>
+
+                <!-- Stats Dashboard will be inserted here by JavaScript -->
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span id="status-text">System Idle</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Schedule Panel will be inserted here by JavaScript -->
+
+                <div id="console-logs" class="terminal-window">
+                    <p class="log-entry">> Welcome to AutoReel AI Mission Control</p>
+                    <p class="log-entry">> System initialized successfully</p>
+                    <p class="log-entry">> Ready for configuration and launch</p>
+                </div>
+
+                <div id="video-preview" class="hidden">
+                    <h3><i class="fas fa-check-circle"></i> Output Preview</h3>
+                    <div class="video-wrapper">
+                        <video controls width="100%" poster="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                            <source src="" type="video/mp4">
+                            Your browser does not support HTML video.
+                        </video>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="secondary-btn" onclick="downloadVideo()">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="secondary-btn" onclick="postVideo()">
+                            <i class="fas fa-share"></i> Post Now
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer>
+            <p>AutoReel AI © 2024 | AI-Powered Content Generation System | v2.5.1</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.5)">
+                Note: This is a demo system. For production use, set up backend server and APIs.
+            </p>
+        </footer>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
